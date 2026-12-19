@@ -1,5 +1,6 @@
 async function onRequest({request:r,env}){
  const db=env["manos amigas"], h=r.headers, reply=(x,status=200)=>Response.json(typeof x==='string'?{error:x}:x,{status,headers:{'Cache-Control':'no-store'}})
+ if(new URL(r.url).protocol!=='https:')return reply('Se requiere HTTPS.',403)
  if(!db)return reply('Falta configurar manos amigas.',503)
  if(!['POST','PUT'].includes(r.method)||h.get('X-App')!=='MA'||h.get('Origin')!==new URL(r.url).origin)return reply('Solicitud inválida',403)
  if(r.method==='PUT'){
@@ -32,11 +33,8 @@ async function onRequest({request:r,env}){
  if(op==='list')return reply((await db.list({prefix:'pruebas/',limit:100})).objects.map(o=>o.key.slice(8,-5)).filter(valid))
  const publicData=c=>({id:c.id,log:c.log,attached:!!c.file})
  let c,obj
- if(op==='create'){
- const answers=JSON.parse(get('answers')),kind=get('kind'),note=get('note')
- if(!Array.isArray(answers)||answers.length!==4||!answers.every((n,i)=>Number.isInteger(n)&&n>=0&&n<[4,3,6,3][i])||!['Foto','Video','Mensaje','Publicación','Otro'].includes(kind)||note.length>600)return reply('Revisa el formulario.',400)
- c={answers,kind,note,log:[{date,status:0}]}
- }else{
+ if(op==='create')return reply('El archivo es obligatorio.',400)
+ {
  if(!valid(id)||!(obj=await db.get(key(id))))return reply('Verifica tu folio.',404)
  c=await obj.json()
  if(op==='get')return reply(publicData(c))

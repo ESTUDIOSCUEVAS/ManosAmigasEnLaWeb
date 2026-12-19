@@ -4,7 +4,7 @@
 @media(max-width:850px){nav{display:none}header{padding:15px 5%}.brand{font-size:17px}.exit{font-size:13px;padding:10px}.hero{display:flex;flex-direction:column;padding:28px 0 0}.art{height:230px;margin:15px auto}.cards{grid-template-columns:1fr;gap:9px}.actions button{font-size:15px;padding:12px 15px}h1{font-size:clamp(41px,10vw,56px)}h2{font-size:30px}body{font-size:16px}dialog{padding:19px}}
 </style>
 <header><button class=brand onclick="scrollTo(0,0)"><svg width="43" height="42" viewBox="0 0 48 48"><path fill="#ffab70" d="M24 29Q2 16 13 7Q19 3 24 10Q31 2 37 9Q43 17 24 29"/><path d="M3 16Q3 32 21 40M45 16Q45 32 27 40M9 23L20 32M39 23L28 32" fill="none" stroke="white" stroke-width="4" stroke-linecap="round"/></svg><span>Manos Amigas<small>en la Web</small></span></button><nav><button onclick="lookup()">Consultar caso</button><button onclick="faq.scrollIntoView()">Preguntas frecuentes</button></nav><button class=exit onclick="location.replace('https://www.google.com/')">Salida rápida ↗</button></header>
-<main><div style="padding:20px 0;border-bottom:1px solid #ded8cd" class=row><strong>Un folio por archivo</strong><button class=cta onclick="start()">Adjuntar foto o video →</button></div><div class=hero><div><span class=tag>APOYO ANTE LA VIOLENCIA DIGITAL</span><h1>No es tu culpa.<br><em>Estamos contigo.</em></h1><p>¿Te amenazan con compartir tus imágenes íntimas o ya lo hicieron? Encuentra qué hacer paso a paso, sin tener que compartir material íntimo.</p><div class=actions><button class=cta onclick="start()">Necesito ayuda　→</button><button class=outline onclick="lookup()">Consultar caso</button></div></div>
+<main><div class=hero><div><span class=tag>APOYO ANTE LA VIOLENCIA DIGITAL</span><h1>No es tu culpa.<br><em>Estamos contigo.</em></h1><p>¿Te amenazan con compartir tus imágenes íntimas o ya lo hicieron? Encuentra qué hacer paso a paso, sin tener que compartir material íntimo.</p><div class=actions><button class=cta onclick="start()">Necesito ayuda　→</button><button class=outline onclick="lookup()">Consultar caso</button></div></div>
 <svg class=art viewBox="0 0 500 440" role=img aria-label="Dos personas se abrazan" stroke="#293853" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" fill="none">
 <path fill="#ffdfbf" stroke="none" d="M61 315C-10 203 117 32 236 29S496 144 454 305S132 427 61 315"/>
 <path fill="#ea7133" stroke="none" d="M243 87Q191 49 211 34Q224 25 238 46Q251 11 270 29Q286 44 243 87"/>
@@ -25,7 +25,7 @@
 <section id=faq><h2>Preguntas frecuentes</h2>
 <details><summary>¿Qué es la Ley Olimpia?</summary><p>Es un conjunto de reformas en México que aborda la violencia digital, incluida la difusión de contenido íntimo sexual sin consentimiento. Puedes pedir orientación en la fiscalía de tu estado o en el Ministerio Público. Solicita el folio de tu denuncia.</p><a href="https://www.gob.mx/cms/uploads/attachment/file/1117953/Guia_derechosyseguridad_digital.pdf" target=_blank rel=noreferrer>Guía de derechos y seguridad digital ↗</a></details>
 <details><summary>¿Puedo ayudar a otra persona?</summary><p>Escúchala sin juzgar. Pregunta qué necesita y ofrece acompañarla a reportar. Evita pedirle el material o compartirlo.</p></details>
-<details><summary>¿Qué se guarda en este sitio?</summary><p>Se guardan las respuestas, la descripción, el archivo opcional y el historial en R2. El folio permite consultar el estado. Este registro no presenta una denuncia ni retira publicaciones. La salida rápida abre Google, pero no borra el historial. Los sitios externos tienen sus propias políticas.</p></details>
+<details><summary>¿Qué se guarda en este sitio?</summary><p>Se guardan las respuestas, la descripción, el archivo seleccionado y el historial en R2. El folio permite consultar el estado. Este registro no presenta una denuncia ni retira publicaciones. La salida rápida abre Google, pero no borra el historial. Los sitios externos tienen sus propias políticas.</p></details>
 <p>Si estás en peligro inmediato en México, llama al <a href="tel:911">911</a>.</p></section></main>
 <footer>Manos Amigas en la Web · México<button onclick="team()">Panel de atención ↗</button></footer>
 <dialog id=d><div class=row><small>Manos Amigas · Atención digital</small><button onclick="if(!busy)d.close()" aria-label=Cerrar>✕</button></div><div id=bodybox></div></dialog>
@@ -41,14 +41,24 @@ function guide(){show('Puedes empezar aquí','<ol><li>'+['Si te piden dinero o m
 function platform(){let n=2;show(questions[n],'<progress max=4 value=3></progress><small>Paso 3 de 4</small>'+options[n].map((x,i)=>'<button class=option onclick="a.push('+i+');step()">'+x+'</button>').join('')+'<button onclick="guide()">← Atrás</button>')}
 function summary(r){return r.map((v,i)=>options[i][v]).join(' · ')}
 let token='',busy=false
-function fields(can,required=false){
-return '<div class=note>Las respuestas y el archivo completo se guardan en Cloudflare R2 para revisión del equipo. No envíes material íntimo, información personal ni imágenes de menores. Este registro no presenta una denuncia ni retira publicaciones.</div>'+
-(can?'<label>Adjuntar foto o video'+(required?'':' (opcional)')+'<input type=file name=file accept="image/jpeg,image/png,video/mp4" '+(required?'required':'')+'></label><small>JPG, PNG o MP4 · Hasta 80 MB · Un folio por archivo</small>':'<p>Para proteger a menores, continúa sin adjuntos.</p>')+
-'<label><input type=checkbox required name=consent style="width:auto"> Autorizo el envío de datos y archivo seleccionado</label>'
+function fields(){
+return '<div style="border:2px dashed #8894ac;border-radius:16px;padding:16px;text-align:center;background:white"><strong>Archivo obligatorio</strong><button type=button class=outline style="display:block;margin:12px auto" onclick="this.nextElementSibling.click()">↑ Subir archivo</button><input type=file name=file required accept="image/jpeg,image/png,video/mp4" aria-label="Subir archivo"><small>JPG, PNG o MP4 · Hasta 80 MB por archivo</small></div><div class=note>Tu foto o video se enviará completo y se guardará cifrado en Cloudflare R2. El equipo con acceso al almacenamiento podrá verlo. Para este piloto, usa solo archivos de prueba de objetos.</div><label><input type=checkbox required name=consent style="width:auto"> Autorizo el envío de datos y archivo seleccionado</label>'
+}
+function bindUpload(form){
+ const input=form.elements.file,btn=form.querySelector('.cta'),msg=form.querySelector('[role=status]')
+ function check(){
+ const file=input.files[0],bad=file&&(file.size<17||file.size>80000000)
+ msg.textContent=bad?'Elige un archivo válido de hasta 80 MB.':''
+ btn.disabled=!file||bad||!form.elements.consent.checked
+ }
+ form.onchange=check
+ form.onsubmit=send
+ check()
 }
 function review(){
- show('¿Qué contenido reportas?', '<p>'+summary(a)+'</p><form id=report><fieldset style="border:0;padding:0;min-width:0"><label>Tipo de contenido<select name=kind required><option value="">Selecciona una opción</option><option>Foto</option><option>Video</option><option>Mensaje</option><option>Publicación</option><option>Otro</option></select></label><label>Descripción opcional<textarea name=note rows=3 maxlength=600 placeholder="Describe brevemente lo ocurrido"></textarea></label>'+fields(a[1]===1)+'<button class=cta>Enviar y generar folio</button><p role=status></p></fieldset></form><button onclick="if(!busy){a.pop();step()}">Atrás</button>')
- document.querySelector('#report').onsubmit=e=>send(e,'create')
+ if(a[1]!==1)return show('Orientación sin enviar imágenes','<p>Si tenías menos de 18 años o tienes dudas sobre la edad, puedes buscar apoyo sin compartir el archivo aquí.</p>'+link('takeitdown.ncmec.org/es/','Abrir Take It Down')+link('teprotejomexico.org/','Consultar Te Protejo México')+'<button onclick="a.pop();step()">Atrás</button>')
+ show('¿Qué contenido reportas?', '<p>'+summary(a)+'</p><form id=report><fieldset style="border:0;padding:0;min-width:0"><label>Tipo de contenido<select name=kind required><option value="">Selecciona una opción</option><option>Foto</option><option>Video</option><option>Mensaje</option><option>Publicación</option><option>Otro</option></select></label><label>Descripción opcional<textarea name=note rows=3 maxlength=600 placeholder="Describe brevemente lo ocurrido"></textarea></label>'+fields()+'<button class=cta>Enviar y generar folio</button><p role=status></p></fieldset></form><button onclick="if(!busy){a.pop();step()}">Atrás</button>')
+ bindUpload(document.querySelector('#report'))
 }
 let receipts=[]
 function results(){
@@ -64,13 +74,7 @@ async function send(e){
  e.preventDefault()
  if(busy)return
  const form=e.target,f=new FormData(form),file=f.get('file')
- if(!file?.name){
- if(receipts.length)return
- f.delete('file');f.set('answers',JSON.stringify(a))
- const c=await api('create',null,f)
- if(c)view(c)
- return
- }
+ if(!file?.name||!f.has('consent'))return alert('Selecciona un archivo y autoriza el envío.')
  if(file.size>80000000||file.size<17)return alert('Selecciona un archivo válido de hasta 80 MB.')
  const note=String(f.get('note')||'')
  const msg=form.querySelector('[role=status]'),btn=form.querySelector('.cta')
@@ -85,8 +89,8 @@ async function send(e){
  show('Archivo recibido','<p>Guarda cada folio antes de cerrar. El siguiente archivo tendrá su propio folio.</p><button class=cta id=next>Subir otro archivo →</button><button onclick="d.close()">Terminar</button><div id=receipts></div>')
  results()
  document.querySelector('#next').onclick=()=>{
- show('Nuevo archivo','<p>Se conservarán tus cuatro respuestas. Puedes cambiar la descripción.</p><form id=more><fieldset style="border:0;padding:0;min-width:0"><label>Descripción opcional<textarea name=note maxlength=600></textarea></label>'+fields(true,true)+'<button class=cta>Subir y generar otro folio</button><p role=status></p></fieldset></form><div id=receipts></div>')
- document.querySelector('#more').onsubmit=send
+ show('Nuevo archivo','<p>Se conservarán tus cuatro respuestas. Puedes cambiar la descripción.</p><form id=more><fieldset style="border:0;padding:0;min-width:0"><label>Descripción opcional<textarea name=note maxlength=600></textarea></label>'+fields()+'<button class=cta>Subir y generar otro folio</button><p role=status></p></fieldset></form><div id=receipts></div>')
+ bindUpload(document.querySelector('#more'))
  results()
  }
  }catch(err){msg.textContent=err.message+' Revisa el panel antes de repetir el envío.'}
@@ -127,4 +131,4 @@ async function team(){
 }
 d.addEventListener('cancel',e=>{if(busy)e.preventDefault()})
 d.addEventListener('close',()=>{receipts=[];token='';bodybox.replaceChildren();a=[]})
-</script><style>dialog label{display:block;margin:16px 0}dialog textarea,dialog select,dialog input:not([type=checkbox]){width:100%;padding:12px;border:1px solid #ccd0dd;border-radius:10px;display:block;font:inherit;margin-top:6px;background:white;color:#303954}dialog input[type=file]{font-size:14px;background:#f6f7fc}dialog code{margin:16px 0}</style></html>
+</script><style>dialog label{display:block;margin:16px 0}dialog textarea,dialog select,dialog input:not([type=checkbox]){width:100%;padding:12px;border:1px solid #ccd0dd;border-radius:10px;display:block;font:inherit;margin-top:6px;background:white;color:#303954}dialog input[type=file]{font-size:14px;background:#f6f7fc}dialog code{margin:16px 0}</style><style>dialog input[type=file]{background:white;border:0;padding:8px 0;color:#303e60}input[type=file]::file-selector-button{display:none;margin:0 auto 10px;width:100%;background:#303e60;color:white;border:0;padding:15px;border-radius:25px;cursor:pointer;font:bold 16px system-ui}button:disabled{opacity:.48;cursor:not-allowed}</style></html>
