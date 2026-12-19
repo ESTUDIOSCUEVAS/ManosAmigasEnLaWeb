@@ -1,14 +1,6 @@
 # Manos Amigas en la Web
+Piloto privado para datos ficticios. Sube el contenido a la raíz de GitHub, incluida _worker.js. Pages sin compilación, salida raíz. Conserva el binding manos amigas (con espacio) al bucket privado manosamigas. Configura ADMIN_TOKEN como secreto aleatorio de 32 caracteres para el panel. Retira CLAVE_PRUEBA y vuelve a desplegar. Desactiva despliegues anteriores que compartan el bucket.
+Registro y consulta sin contraseña. El folio permite consultar historial y agregar un único archivo si está habilitado. Para adjuntar elige 18 años o más en el escenario ficticio. Usa una foto de un objeto sin datos personales. Verifica el JSON en pruebas/ y la ruta file en adjuntos/ dentro de R2. El panel muestra hasta 100 folios y la ruta del archivo. Borra ambas copias al terminar.
+Restringe el piloto a tu equipo. No abras a casos reales. Cualquiera con acceso al sitio puede enviar datos y quien adivine el folio puede consultar estados o añadir un adjunto pendiente. Antes de abrir requiere límites de solicitudes, controles de abuso, análisis de archivos, permisos individuales y políticas de privacidad y borrado. La verificación de cabeceras de archivo no detecta contenido sensible ni malware.
 
-Demo de orientación ante la violencia digital en México.
-
-Descomprime el ZIP y sube index.html y README.md a la raíz del repositorio. Abre index.html en un navegador para probarlo. El sitio es estático y no requiere compilación.
-
-## Prueba con datos ficticios
-
-1. Selecciona Necesito ayuda y responde las preguntas.
-2. Elige Simular registro y crea un folio de prueba.
-3. En la misma pestaña, abre el panel al pie de página y cambia el estado.
-4. Consulta el folio para verificar el historial.
-
-El panel es abierto. Los datos se pierden al recargar. Esta versión no recibe archivos, no envía denuncias y no incluye almacenamiento ni autenticación. Usa únicamente casos ficticios.
+Límite por folio de 80 000 000 bytes. Solo pruebas privadas. Despliega desde GitHub sin carpeta functions. Si se interrumpe la carga revisa y elimina objetos huérfanos en adjuntos/.
