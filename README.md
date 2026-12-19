@@ -1,6 +1,9 @@
-# Manos Amigas en la Web
-Piloto privado para datos ficticios. Sube el contenido a la raíz de GitHub, incluida _worker.js. Pages sin compilación, salida raíz. Conserva el binding manos amigas (con espacio) al bucket privado manosamigas. Configura ADMIN_TOKEN como secreto aleatorio de 32 caracteres para el panel. Retira CLAVE_PRUEBA y vuelve a desplegar. Desactiva despliegues anteriores que compartan el bucket.
-Registro y consulta sin contraseña. El folio permite consultar historial y agregar un único archivo si está habilitado. Para adjuntar elige 18 años o más en el escenario ficticio. Usa una foto de un objeto sin datos personales. Verifica el JSON en pruebas/ y la ruta file en adjuntos/ dentro de R2. El panel muestra hasta 100 folios y la ruta del archivo. Borra ambas copias al terminar.
-Restringe el piloto a tu equipo. No abras a casos reales. Cualquiera con acceso al sitio puede enviar datos y quien adivine el folio puede consultar estados o añadir un adjunto pendiente. Antes de abrir requiere límites de solicitudes, controles de abuso, análisis de archivos, permisos individuales y políticas de privacidad y borrado. La verificación de cabeceras de archivo no detecta contenido sensible ni malware.
+# Manos Amigas en la Web · V4
 
-Límite por folio de 80 000 000 bytes. Solo pruebas privadas. Despliega desde GitHub sin carpeta functions. Si se interrumpe la carga revisa y elimina objetos huérfanos en adjuntos/.
+Sube index.html y _worker.js a la raíz del repositorio conectado a Cloudflare Pages. Salida en la raíz, sin compilación. Retira la maqueta antigua de la publicación. Conserva el binding R2 "manos amigas" para el bucket privado manosamigas y el secreto ADMIN_TOKEN de al menos 24 caracteres.
+
+Restringe todo el sitio a tu equipo antes de probar. Usa únicamente archivos de objetos sin información personal. No recibas contenido íntimo ni de menores. La página envía archivos completos a R2. No hay escaneo de malware, control individual de acceso ni borrado automático.
+
+En Adjuntar foto o video completa las cuatro preguntas del ejemplo adulto. Envía una foto JPG, PNG o video MP4 de hasta 80 000 000 bytes. Guarda el folio y elige Subir otro archivo. Se conservan las cuatro respuestas mientras está abierto el diálogo. Cada archivo tiene un folio independiente. Al cerrar, la lista desaparece de la pantalla. Consulta cada folio desde la portada.
+
+El panel lista hasta 100 registros. Los objetos están en adjuntos/ y los registros en pruebas/. Si se interrumpe la conexión comprueba ambos antes de repetir. Elimina los archivos y registros de prueba al terminar.
